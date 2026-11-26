@@ -37,6 +37,10 @@ vim.opt.incsearch = true
 vim.opt.termguicolors = true
 ---- set colorscheme according to base16
 local base16_theme = os.getenv("BASE16_THEME")
+local theme_file = vim.fn.expand("~/.config/terminal-theme/current")
+if vim.fn.filereadable(theme_file) == 1 then
+    base16_theme = vim.fn.trim(vim.fn.readfile(theme_file)[1] or "")
+end
 if base16_theme and base16_theme ~= "" then
     local colorscheme = "base16-" .. base16_theme
     pcall(vim.cmd, "colorscheme " .. colorscheme)
